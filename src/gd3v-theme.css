@@ -1,0 +1,259 @@
+/*
+ * GD3V design system theme
+ *
+ * Editable design tokens:
+ * 1. :root / .dark semantic values that change with the active theme.
+ * 2. @theme inline = expose semantic CSS variables to Tailwind utilities.
+ * 3. @theme = static typography, fonts, spacing, radii, and animations.
+ *
+ * The consuming app owns `@import "tailwindcss"` and its own base styles.
+ */
+
+/* --------------------------------------------------------------------------
+   1. Semantic theme values
+   -------------------------------------------------------------------------- */
+
+:root {
+  color-scheme: light;
+
+  /* Core semantic colors */
+  --background: #ffffff;
+  --background-secondary: #e6eef5;
+  --foreground: #171717;
+  --primary: #3b82f6;
+  --secondary: #6b7280;
+  --accent: #f59e0b;
+
+  /* Surfaces and borders */
+  --surface: #f9fbfc;
+  --surface-secondary: #edf2f7;
+  --border: #dee2e6;
+  --border-strong: #cbd5e1;
+
+  /* Overlays */
+  --overlay: rgba(9, 30, 66, 0.54);
+
+  /* Semantic text colors */
+  --text-primary: #44546f;
+  --text-secondary: #6b7280;
+  --text-muted: #64748b;
+
+  /* Component dimensions */
+  --input-height: 40px;
+
+  /* Shared interaction transition */
+  --theme-transition: all 0.1s ease-in-out;
+
+  /* Shared spacing and radius values */
+  --padding-primary: 15px;
+  --padding-secondary: 7.5px;
+}
+
+.dark {
+  color-scheme: dark;
+
+  /* Core semantic colors */
+  --background: #0d1117;
+  --background-secondary: #1d2125;
+  --foreground: #f9fafb;
+  --primary: #60a5fa;
+  --secondary: #9ea9b1;
+  --accent: #fbbf24;
+
+  /* Surfaces and borders */
+  --surface: #1d2125;
+  --surface-secondary: #252b32;
+  --border: #3e4142;
+  --border-strong: #4b5563;
+
+  /* Overlays */
+  --overlay: rgba(0, 0, 0, 0.66);
+
+  /* Semantic text colors */
+  --text-primary: #f9fafb;
+  --text-secondary: #cbd5e1;
+  --text-muted: #9ca3af;
+}
+
+/* --------------------------------------------------------------------------
+   2. Tailwind utilities backed by semantic CSS variables
+   -------------------------------------------------------------------------- */
+
+@theme inline {
+  /* Font loaded by the app, with safe fallbacks */
+  --font-sans: var(--font-poppins), var(--font-inter), sans-serif;
+  --font-caveat: var(--font-caveat-face), cursive;
+
+  /* Semantic colors: utilities respond to the active theme */
+  --color-background: var(--background);
+  --color-background-secondary: var(--background-secondary);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--background);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+
+  --color-surface: var(--surface);
+  --color-surface-secondary: var(--surface-secondary);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   3. Static design tokens
+   -------------------------------------------------------------------------- */
+
+@theme {
+  /* Playful font families */
+  --font-fun: "Boogaloo", sans-serif;
+  --font-bouncy: "Nunito", sans-serif;
+  --font-quirky: "Righteous", sans-serif;
+  --font-bubbly: "Comfortaa", sans-serif;
+
+  /* Clean / modern font families */
+  --font-sleek: "Space Grotesk", sans-serif;
+  --font-sharp: "DM Sans", sans-serif;
+  --font-minimal: "Inter", sans-serif;
+
+  /* Techy / edgy font families */
+  --font-code: "Fira Code", monospace;
+  --font-cyber: "Orbitron", sans-serif;
+
+  /* Elegant / editorial font families */
+  --font-editorial: "Syne", sans-serif;
+  --font-fancy: "Playfair Display", serif;
+  --font-classic: "Lora", serif;
+
+  /* Display / heading font families */
+  --font-display: "Lilita One", sans-serif;
+  --font-headline: "Anton", sans-serif;
+  --font-poster: "Bebas Neue", sans-serif;
+
+  /* Semantic typography scale */
+
+  /* Display / marketing: 28px → 40px */
+  --text-display: clamp(1.75rem, 1.45rem + 1.3vw, 2.5rem);
+  --text-display--line-height: 1.1;
+  --text-display--font-weight: 700;
+
+  /* Page title / H1: 24px → 30px */
+  --text-page-title: clamp(1.5rem, 1.35rem + 0.65vw, 1.875rem);
+  --text-page-title--line-height: 1.2;
+  --text-page-title--font-weight: 700;
+
+  /* Section title / H2: 18px → 20px */
+  --text-section-title: clamp(1.125rem, 1.0625rem + 0.33vw, 1.25rem);
+  --text-section-title--line-height: 1.3;
+  --text-section-title--font-weight: 500;
+
+  /* Card / component title: 14px → 16px */
+  --text-card-title: clamp(0.875rem, 0.825rem + 0.2vw, 1rem);
+  --text-card-title--line-height: 1.35;
+  --text-card-title--font-weight: 600;
+
+  /* Card / component value: 18px → 22px */
+  --text-card-value: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  --text-card-value--line-height: 1.35;
+  --text-card-value--font-weight: 700;
+
+  /* Body large: 16px */
+  --text-body-large: 1rem;
+  --text-body-large--line-height: 1.5;
+  --text-body-large--font-weight: 400;
+
+  /* Body: 14px */
+  --text-body: 0.875rem;
+  --text-body--line-height: 1.55;
+  --text-body--font-weight: 400;
+
+  /* Labels: 13px */
+  --text-label: 0.8125rem;
+  --text-label--line-height: 1.4;
+  --text-label--font-weight: 500;
+
+  /* Captions / helper text: 12px */
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1.4;
+  --text-caption--font-weight: 400;
+
+  /* Dense data cells: 13px */
+  --text-data: 0.8125rem;
+  --text-data--line-height: 1.35;
+  --text-data--font-weight: 400;
+
+  /* Small data / badges: 12px */
+  --text-data-sm: 0.75rem;
+  --text-data-sm--line-height: 1.3;
+  --text-data-sm--font-weight: 400;
+
+  /* Sidebar / top navigation: 13px */
+  --text-nav-label: 0.8125rem;
+  --text-nav-label--line-height: 1.4;
+  --text-nav-label--font-weight: 500;
+
+  /* Mobile bottom navigation: approximately 11px */
+  --text-nav-label-mobile: 0.6875rem;
+  --text-nav-label-mobile--line-height: 1.2;
+  --text-nav-label-mobile--font-weight: 500;
+
+  /* Legacy aliases: retain existing tw:text-* usages during migration */
+  --text-heading: clamp(1.5rem, 1.35rem + 0.65vw, 1.875rem);
+  --text-heading--line-height: 1.2;
+  --text-heading--font-weight: 700;
+
+  --text-title: clamp(1.25rem, 1.15rem + 0.44vw, 1.5rem);
+  --text-title--line-height: 1.3;
+  --text-title--font-weight: 600;
+
+  --text-subtitle: 1rem;
+  --text-subtitle--line-height: 1.5;
+  --text-subtitle--font-weight: 500;
+
+  /* Named font-weight utilities */
+  --font-weight-heading: 700;
+  --font-weight-title: 600;
+  --font-weight-subtitle: 500;
+  --font-weight-body: 400;
+
+  /* Spacing utilities */
+  --spacing-primary: 15px;
+  --spacing-secondary: 7.5px;
+
+  /* Radius utilities */
+  --radius-primary: 22px;
+  --radius-secondary: 11px;
+
+  /* Ring animation */
+  --animate-ring: ring 0.6s ease-in-out;
+
+  @keyframes ring {
+    0%,
+    100% {
+      transform: rotate(0deg);
+    }
+
+    15% {
+      transform: rotate(14deg);
+    }
+
+    30% {
+      transform: rotate(-12deg);
+    }
+
+    45% {
+      transform: rotate(8deg);
+    }
+
+    60% {
+      transform: rotate(-6deg);
+    }
+
+    75% {
+      transform: rotate(3deg);
+    }
+  }
+}
